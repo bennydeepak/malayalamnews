@@ -7,6 +7,7 @@ TZ = ZoneInfo("America/Chicago")
 ROOT = Path(__file__).parent
 DOCS = ROOT / "docs"
 EP = DOCS / "episodes"
+EP.mkdir(parents=True, exist_ok=True)
 VOICE = os.environ.get("VOICE", "ml-IN-MidhunNeural")  # or ml-IN-SobhanaNeural
 MAX_ITEMS = int(os.environ.get("MAX_ITEMS", "10"))
 KEEP = 14
