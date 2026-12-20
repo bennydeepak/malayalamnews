@@ -1,4 +1,46 @@
-# One RSS URL per line. Lines starting with # are ignored.
+# One RSS URL per line. Lines starting with # are ignored. Stories are taken round-robin from each feed.
+# Native Malayalam feed
 https://www.mathrubhumi.com/rss/latest-news
-https://news.google.com/rss?hl=ml&gl=IN&ceid=IN:ml
+
+# Google News Malayalam sections
+# National
+https://news.google.com/rss/headlines/section/topic/NATION?hl=ml&gl=IN&ceid=IN:ml
+# World
+https://news.google.com/rss/headlines/section/topic/WORLD?hl=ml&gl=IN&ceid=IN:ml
+# Business
 https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ml&gl=IN&ceid=IN:ml
+# Technology
+https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ml&gl=IN&ceid=IN:ml
+# Sports
+https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ml&gl=IN&ceid=IN:ml
+# Science
+https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=ml&gl=IN&ceid=IN:ml
+# Health
+https://news.google.com/rss/headlines/section/topic/HEALTH?hl=ml&gl=IN&ceid=IN:ml
+
+# Google News front page (Kerala and India top stories)
+https://news.google.com/rss?hl=ml&gl=IN&ceid=IN:ml
+
+# Specific newspapers and channels, last 24 hours
+# Malayala Manorama
+https://news.google.com/rss/search?q=site%3Amanoramaonline.com%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Mathrubhumi
+https://news.google.com/rss/search?q=site%3Amathrubhumi.com%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Asianet News
+https://news.google.com/rss/search?q=site%3Aasianetnews.com%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Madhyamam
+https://news.google.com/rss/search?q=site%3Amadhyamam.com%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Deshabhimani
+https://news.google.com/rss/search?q=site%3Adeshabhimani.com%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Kerala Kaumudi
+https://news.google.com/rss/search?q=site%3Akeralakaumudi.com%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Mangalam
+https://news.google.com/rss/search?q=site%3Amangalam.com%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+
+# Indian business and markets (Malayalam keywords)
+# Stock market
+https://news.google.com/rss/search?q=%E0%B4%93%E0%B4%B9%E0%B4%B0%E0%B4%BF%20%E0%B4%B5%E0%B4%BF%E0%B4%AA%E0%B4%A3%E0%B4%BF%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Economy
+https://news.google.com/rss/search?q=%E0%B4%B8%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B4%A6%E0%B5%8D%E2%80%8C%E0%B4%B5%E0%B5%8D%E0%B4%AF%E0%B4%B5%E0%B4%B8%E0%B5%8D%E0%B4%A5%20OR%20%E0%B4%B1%E0%B4%BF%E0%B4%B8%E0%B5%BC%E0%B4%B5%E0%B5%8D%20%E0%B4%AC%E0%B4%BE%E0%B4%99%E0%B5%8D%E0%B4%95%E0%B5%8D%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+# Railways and infrastructure
+https://news.google.com/rss/search?q=%E0%B4%B1%E0%B5%86%E0%B4%AF%E0%B4%BF%E0%B5%BD%E0%B4%B5%E0%B5%87%20OR%20%E0%B4%A6%E0%B5%87%E0%B4%B6%E0%B5%80%E0%B4%AF%E0%B4%AA%E0%B4%BE%E0%B4%A4%20OR%20%E0%B4%B5%E0%B4%BF%E0%B4%AE%E0%B4%BE%E0%B4%A8%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BE%E0%B4%B5%E0%B4%B3%E0%B4%82%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
