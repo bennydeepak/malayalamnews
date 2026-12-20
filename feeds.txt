@@ -1,4 +1,4 @@
-# label|url. Mathrubhumi only. Labels: kerala national world business movies sports auto
+# label|url.  Labels: kerala national world business movies sports auto
 # auto = category is decided from the article's URL path.
 
 # Native Mathrubhumi feeds (latest-news and the sitemap feed are confirmed to exist; the others are guesses and are skipped if they fail)
@@ -10,6 +10,12 @@ world|https://www.mathrubhumi.com/rss/world
 business|https://www.mathrubhumi.com/rss/business
 movies|https://www.mathrubhumi.com/rss/movies
 sports|https://www.mathrubhumi.com/rss/sports
+
+https://malayalam.news18.com/commonfeeds/v1/mal/rss/kerala.xml
+https://malayalam.news18.com/commonfeeds/v1/mal/rss/money/tech.xml
+https://malayalam.news18.com/commonfeeds/v1/mal/rss/india.xml
+
+
 
 # Fallback: Google News limited to Mathrubhumi sections, last 24 hours
 kerala|https://news.google.com/rss/search?q=site%3Amathrubhumi.com/news/kerala%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
