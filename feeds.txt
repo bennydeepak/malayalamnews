@@ -1,0 +1,4 @@
+# One RSS URL per line. Lines starting with # are ignored.
+https://www.mathrubhumi.com/rss/latest-news
+https://news.google.com/rss?hl=ml&gl=IN&ceid=IN:ml
+https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ml&gl=IN&ceid=IN:ml
