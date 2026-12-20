@@ -1,4 +1,20 @@
-# One RSS URL per line. Lines starting with # are ignored. Stories are taken round-robin from each feed.
-# Native Malayalam feed
-https://www.mathrubhumi.com/rss/latest-news
+# label|url. Mathrubhumi only. Labels: kerala national world business movies sports auto
+# auto = category is decided from the article's URL path.
 
+# Native Mathrubhumi feeds (latest-news and the sitemap feed are confirmed to exist; the others are guesses and are skipped if they fail)
+auto|https://www.mathrubhumi.com/rss/latest-news
+auto|https://www.mathrubhumi.com/sitemaps/mathrubhumi/rss
+kerala|https://www.mathrubhumi.com/rss/kerala
+national|https://www.mathrubhumi.com/rss/india
+world|https://www.mathrubhumi.com/rss/world
+business|https://www.mathrubhumi.com/rss/business
+movies|https://www.mathrubhumi.com/rss/movies
+sports|https://www.mathrubhumi.com/rss/sports
+
+# Fallback: Google News limited to Mathrubhumi sections, last 24 hours
+kerala|https://news.google.com/rss/search?q=site%3Amathrubhumi.com/news/kerala%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+national|https://news.google.com/rss/search?q=site%3Amathrubhumi.com/news/india%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+world|https://news.google.com/rss/search?q=site%3Amathrubhumi.com/news/world%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+business|https://news.google.com/rss/search?q=site%3Amathrubhumi.com/business%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+movies|https://news.google.com/rss/search?q=site%3Amathrubhumi.com/movies-music%20OR%20site%3Amathrubhumi.com/movies%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
+sports|https://news.google.com/rss/search?q=site%3Amathrubhumi.com/sports%20when%3A1d&hl=ml&gl=IN&ceid=IN:ml
