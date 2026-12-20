@@ -150,8 +150,39 @@ def llm_script(by_cat):
             print("Gemini failed:", e)
     return None
 
-async def tts(text, path):
-    await edge_tts.Communicate(text, VOICE, rate=RATE).save(str(path))
+GOOGLE_VOICE = os.environ.get("GOOGLE_VOICE", "ml-IN-Chirp3-HD-Charon")
+
+def chunks(text, limit=3500):
+    """Split on line boundaries so each request stays under the API byte limit."""
+    out, cur = [], ""
+    for line in text.splitlines():
+        if cur and len((cur + "\n" + line).encode()) > limit:
+            out.append(cur); cur = line
+        else:
+            cur = (cur + "\n" + line) if cur else line
+    if cur: out.append(cur)
+    return out
+
+def tts_google(text, path):
+    import base64
+    audio = b""
+    for part in chunks(text):
+        r = requests.post("https://texttospeech.googleapis.com/v1/text:synthesize", timeout=120,
+            headers={"x-goog-api-key": os.environ["GOOGLE_TTS_API_KEY"].strip()},
+            json={"input": {"text": part},
+                  "voice": {"languageCode": "ml-IN", "name": GOOGLE_VOICE},
+                  "audioConfig": {"audioEncoding": "MP3"}})
+        r.raise_for_status()
+        audio += base64.b64decode(r.json()["audioContent"])
+    Path(path).write_bytes(audio)
+
+def tts(text, path):
+    if os.environ.get("GOOGLE_TTS_API_KEY"):
+        try:
+            tts_google(text, path); return
+        except Exception as e:
+            print("Google TTS failed, falling back to edge-tts:", e)
+    asyncio.run(edge_tts.Communicate(text, VOICE, rate=RATE).save(str(path)))
 
 def render(script): return "\n".join(t for _, t in script)
 
@@ -165,7 +196,7 @@ def trim_one(script):
 
 def fit_audio(script, mp3):
     for _ in range(10):
-        asyncio.run(tts(render(script), mp3))
+        tts(render(script), mp3)
         dur = MP3(str(mp3)).info.length
         n = sum(1 for t, _ in script if t in CATS)
         print(f"{n} stories, {dur:.0f}s")
